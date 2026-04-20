@@ -17,8 +17,28 @@ export function ProvedorCarrinho({ children }) {
                 );
             }
 
-            return [...prev, {...produto, quantidade: 1}];
+            return [...prev, { ...produto, quantidade: 1 }];
         });
+    }
+
+    function aumentarQuantidade(id) {
+        setCarrinho(prev =>
+            prev.map(p =>
+                p.id === id
+                    ? { ...p, quantidade: p.quantidade + 1 }
+                    : p
+            )
+        );
+    }
+
+    function diminuirQuantidade(id) {
+        setCarrinho(prev =>
+            prev.map(p =>
+                p.id === id && p.quantidade > 1
+                    ? { ...p, quantidade: p.quantidade - 1 }
+                    : p
+            )
+        );
     }
 
     function removerDoCarrinho(id) {
@@ -42,6 +62,8 @@ export function ProvedorCarrinho({ children }) {
             value={{
                 carrinho,
                 adicionarAoCarrinho,
+                aumentarQuantidade,
+                diminuirQuantidade,
                 removerDoCarrinho,
                 limparCarrinho,
                 total,

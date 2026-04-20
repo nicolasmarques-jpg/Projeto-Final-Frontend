@@ -2,6 +2,7 @@ import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { usarCarrinho } from "../contexto/CarrinhoContexto";
 import produtosExtras from "../dados/produtosExtras";
+import { formatarPreco } from "../utils/formatarPreco";
 
 function Detalhes() {
     const { id } = useParams();
@@ -25,16 +26,29 @@ function Detalhes() {
             });
     }, [id]);
 
-    if (!produto) return <p>Produto não encontrado</p>;
+    if (!produto) {
+        return <p style={{ padding: "20px" }}>Carregando...</p>
+    }
+
+    const preco = formatarPreco(produto.price);
 
     return (
         <div className="detalhes-container">
-            <img src={produto.image} width="200" />
+            <img src={produto.image} alt={produto.title} />
 
-            <div>
+            <div className="detalhes-info">
                 <h1>{produto.title}</h1>
-                <p>{produto.description || "Produto especial da loja"}</p>
-                <h2>R${produto.price}</h2>
+
+                <p className="descricao">
+                    {produto.description || "Produto especial da loja"}
+                </p>
+
+                <p className="preco">
+                    <span className="simbolo">R$</span>
+                    <span className="reais">{preco.reais}</span>
+                    <span className="centavos">,{preco.centavos}</span>
+                </p>
+
                 <button onClick={() => adicionarAoCarrinho(produto)}>
                     Adicionar ao carrinho
                 </button>

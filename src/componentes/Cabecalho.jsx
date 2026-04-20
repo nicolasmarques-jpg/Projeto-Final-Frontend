@@ -22,7 +22,6 @@ function Cabecalho({ aoBuscar, definirCategoria }) {
 
     return (
         <header className="cabecalho">
-
             <div className="topo-cabecalho">
                 <h1 className="logo">Minha Loja</h1>
 
@@ -33,22 +32,23 @@ function Cabecalho({ aoBuscar, definirCategoria }) {
                         value={texto}
                         onChange={(e) => {
                             setTexto(e.target.value);
-                            if (e.target.value === "") aoBuscar("")
+                            if (e.target.value === "") aoBuscar("");
                         }}
                         onKeyDown={(e) => e.key === "Enter" && buscar()}
                     />
                     <button onClick={buscar}>
-                        <i className="fa-solid fa-magnifying-glass"></i>
+                        <i class="fa-solid fa-magnifying-glass"></i>
                     </button>
                 </div>
             </div>
 
             <nav className="menu">
-                <a href="/" onClick={resetar}>Início</a>
-                <a href="/" onClick={resetar}>Produtos</a>
+                <Link to="/" onClick={resetar}>Início</Link>
+                <Link to="/" onClick={() => selecionarCategoria("electronics")}>Eletrônicos</Link>
+                <Link to="/" onClick={() => selecionarCategoria("men's clothing")}>Masculino</Link>
 
                 <div className="dropdown">
-                    <span>Categorias</span>
+                    <span>Categoria</span>
                     <ul className="dropdown-menu">
                         <li onClick={() => selecionarCategoria("electronics")}>Eletrônicos</li>
                         <li onClick={() => selecionarCategoria("jewelery")}>Joias</li>
@@ -59,13 +59,7 @@ function Cabecalho({ aoBuscar, definirCategoria }) {
                 </div>
 
                 <Link to="/carrinho" className="icone-carrinho">
-                    <i className="fa-solid fa-cart-shopping"></i>
-
-                    {quantidadeTotal() > 0 && (
-                        <span className="contador-carrinho">
-                            {quantidadeTotal()}
-                        </span>
-                    )}
+                    <i class="fa-solid fa-cart-arrow-down">{quantidadeTotal()}</i>
                 </Link>
             </nav>
         </header>

@@ -8,9 +8,7 @@ function Inicio({ busca, categoria }) {
     useEffect(() => {
         fetch("https://fakestoreapi.com/products")
             .then(res => res.json())
-            .then(dados => {
-                setProdutos([...dados, ...produtosExtras]);
-            });
+            .then(dados => setProdutos([...dados, ...produtosExtras]));
     }, []);
 
     const filtrados = produtos

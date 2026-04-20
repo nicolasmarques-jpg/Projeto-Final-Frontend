@@ -1,55 +1,73 @@
-import { usarCarrinho } from "../contexto/CarrinhoContexto";
-import { useEffect, useState } from "react";
+import useCarrinho from "../hooks/useCarrinho";
+import { formatarPreco } from "../utils/formatarPreco";
 
 function Carrinho() {
-    const { carrinho, removerDoCarrinho, limparCarrinho, total } = usarCarrinho();
-    const [carregando, setCarregando] = useState(true);
+    const { carrinho, removerDoCarrinho, aumentarQuantidade, diminuirQuantidade, total, limparCarrinho } = useCarrinho();
 
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            setCarregando(false);
-        }, 800);
-        return () => clearTimeout(timer);
-    }, []);
-
-    if (carregando) {
-        return (
-            <div className="loading-container">
-                <i className="fa-solid fa-spinner fa-spin"></i>
-                <p>Carregando carrinho...</p>
-            </div>
-        );
-    }
-
-    if (carrinho.length === 0) {
-        return <p style={{ padding: "20px" }}>Carrinho vazio</p>
-    }
+    const precoTotal = formatarPreco(total());
 
     return (
         <div className="carrinho-container">
-            <h2>Seu Carrinho</h2>
+            {carrinho.length === 0 ? (
+                <p>Seu carrinho está vazio.</p>
+            ) : (
+                <>
+                    {carrinho.map(item => {
+                        const preco = formatarPreco(item.price);
 
-            {carrinho.map(item => (
-                <div key={item.id} className="item-carrinho">
-                    <div className="item-pesquisa">
-                        <img src={item.image} alt={item.title} />
-                    </div>
+                        return (
+                            <div key={item.id} className="item-carrinho">
+                                <img src={item.image} width="80" />
 
-                    <div className="item-info">
-                        <p className="item-titulo">{item.title}</p>
-                        <p>Qtd: {item.quantidade}</p>
-                        <p>R${item.price}</p>
-                        <button onClick={() => removerDoCarrinho(item.id)}>
-                            Remover
+                                <div className="item-info">
+                                    <p className="item-titulo">{item.title}</p>
+
+                                    <div className="controle-quantidade">
+                                        <button
+                                            onClick={() => diminuirQuantidade(item.id)}
+                                        >
+                                            -
+                                        </button>
+
+                                        <span>{item.quantidade}</span>
+
+                                        <button
+                                            onClick={() => aumentarQuantidade(item.id)}
+                                        >
+                                            +
+                                        </button>
+                                    </div>
+
+                                    <p className="preco">
+                                        <span className="simbolo">R$</span>
+                                        <span className="reais">{preco.reais}</span>
+                                        <span className="centavos">,{preco.centavos}</span>
+                                    </p>
+
+                                    <button onClick={() => removerDoCarrinho(item.id)}>
+                                        Remover
+                                    </button>
+                                </div>
+                            </div>
+                        );
+                    })}
+
+                    <div className="resumo-carrinho">
+                        <h2>
+                            Total:
+                            <span className="preco total-preco">
+                                <span className="simbolo">R$</span>
+                                <span className="reais">{precoTotal.reais}</span>
+                                <span className="centavos">,{precoTotal.centavos}</span>
+                            </span>
+                        </h2>
+
+                        <button className="btn-limpa" onClick={limparCarrinho}>
+                            Limpar carrinho
                         </button>
                     </div>
-                </div>
-            ))}
-
-            <h3>Total: R${total().toFixed(2)}</h3>
-            <button onClick={limparCarrinho}>
-                Limpar Carrinho
-            </button>
+                </>
+            )}
         </div>
     );
 }
